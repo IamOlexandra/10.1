@@ -1,6 +1,10 @@
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { addContact } from "../redux/actions";
 
-export default function ContactForm({addContact}) {
+export default function ContactForm() {
+  const dispatch = useDispatch();
+
   const [name, setName] = useState(""),
     [number, setNumber] = useState("");
   function handleChange(event) {
@@ -14,7 +18,7 @@ export default function ContactForm({addContact}) {
   return (
     <form onSubmit={(event) => {
       event.preventDefault();
-      addContact(name, number);
+      dispatch(addContact(name, number))
       event.currentTarget.reset();
       setName("");
       setNumber("");
