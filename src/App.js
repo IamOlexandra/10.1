@@ -1,7 +1,7 @@
 import {useEffect} from "react";
-import ContactForm from "./components/ContactForm";
-import Filter from "./components/Filter";
-import ContactList from "./components/ContactList";
+import ContactForm from "./components/contact_form/ContactForm";
+import Filter from "./components/filter/Filter";
+import ContactList from "./components/contact_list/ContactList";
 import { useDispatch, useSelector } from "react-redux";
 import { setContactsFromSave } from "./redux/actions";
 
@@ -52,10 +52,10 @@ function App() {
     localStorage.setItem("contacts", JSON.stringify(contacts));
   }, [contacts]);
   return (
-    <div>
-      <h1>Phonebook</h1>
+    <div className="container">
+      <h1 className="title">Phonebook</h1>
       <ContactForm/>
-      <h2>Contacts</h2>
+      <h2 className="subtitle">Contacts</h2>
       <Filter/>
       <ContactList/>
     </div>

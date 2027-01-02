@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
-import { deleteContact } from "../redux/actions";
+import { deleteContact } from "../../redux/actions";
+import styles from "./style.module.css"
 
 export default function ContactList() {
   const dispatch = useDispatch();
@@ -14,9 +15,12 @@ export default function ContactList() {
     relevantContacts = contacts;
   }
   return (
-    <ul>
+    <ul className={styles.list}>
       {relevantContacts ? relevantContacts.map(contact => (
-        <li key={contact.id}><p>{contact.name}: {contact.number}</p><button type="button" onClick={() => {dispatch(deleteContact(contact.id))}}>Delete</button></li>
+        <li key={contact.id} className={styles.item}>
+          <p>{contact.name}: {contact.number}</p>
+          <button type="button" onClick={() => {dispatch(deleteContact(contact.id))}}  className={styles.button}>Delete</button>
+        </li>
       )) : ""}
     </ul>
   );

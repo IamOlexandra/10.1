@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addContact } from "../redux/actions";
+import { addContact } from "../../redux/actions";
+import styles from "./style.module.css";
 
 export default function ContactForm() {
   const dispatch = useDispatch();
@@ -22,8 +23,8 @@ export default function ContactForm() {
       event.currentTarget.reset();
       setName("");
       setNumber("");
-    }}>
-      <label>
+    }} className={styles.form}>
+      <label className={styles.label}>
         Name
         <input
           type="text"
@@ -33,9 +34,10 @@ export default function ContactForm() {
           pattern="^[a-zA-Zа-яА-Я]+(([' \-][a-zA-Zа-яА-Я ])?[a-zA-Zа-яА-Я]*)*$"
           title="Name may contain only letters, apostrophe, dash and spaces. For example Adrian, Jacob Mercer, Charles de Batz de Castelmore d'Artagnan"
           required
+          className={styles.input}
         />
       </label>
-      <label>
+      <label className={styles.label}>
         Number
         <input
           type="tel"
@@ -45,9 +47,10 @@ export default function ContactForm() {
           pattern="\+?\d{1,4}?[\-.\s]?\(?\d{1,3}?\)?[\-.\s]?\d{1,4}[\-.\s]?\d{1,4}[\-.\s]?\d{1,9}"
           title="Phone number must be digits and can contain spaces, dashes, parentheses and can start with +"
           required
+          className={styles.input}
         />
       </label>
-      <button type="submit">Add contact</button>
+      <button type="submit" className={styles.button}>Add contact</button>
     </form>
   );
 }
